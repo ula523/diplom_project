@@ -1,3 +1,3 @@
-import { modal } from "./modules/modal";
+const modal = require("./modules/modal");
 
 modal();

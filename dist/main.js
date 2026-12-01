@@ -7,16 +7,15 @@
  * If you are looking for production-ready output files, see mode: "production" (https://webpack.js.org/configuration/mode/).
  */
 /******/ (() => { // webpackBootstrap
-/******/ 	"use strict";
 /******/ 	var __webpack_modules__ = ({
 
 /***/ "./src/index.js"
 /*!**********************!*\
   !*** ./src/index.js ***!
   \**********************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
-eval("{__webpack_require__.r(__webpack_exports__);\n/* harmony import */ var _modules_modal__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./modules/modal */ \"./src/modules/modal.js\");\n\r\n\r\n(0,_modules_modal__WEBPACK_IMPORTED_MODULE_0__.modal)();\n\n//# sourceURL=webpack://json-sever__lesson/./src/index.js?\n}");
+eval("{const modal = __webpack_require__(/*! ./modules/modal */ \"./src/modules/modal.js\");\r\n\r\nmodal();\n\n//# sourceURL=webpack://json-sever__lesson/./src/index.js?\n}");
 
 /***/ },
 
@@ -24,9 +23,9 @@ eval("{__webpack_require__.r(__webpack_exports__);\n/* harmony import */ var _mo
 /*!******************************!*\
   !*** ./src/modules/modal.js ***!
   \******************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+(module) {
 
-eval("{__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpack_require__.d(__webpack_exports__, {\n/* harmony export */   modal: () => (/* binding */ modal)\n/* harmony export */ });\nconst modal = () => {\r\n\r\n    console.log(\"Окно\");\r\n\r\n};\r\n\n\n//# sourceURL=webpack://json-sever__lesson/./src/modules/modal.js?\n}");
+eval("{  const modal = () => {\r\n  const btnNumber = document.querySelectorAll('.btn-number');\r\n  const modalNumber = document.querySelector('.header-modal');\r\n  const overlay = document.querySelector('.overlay');\r\n  const closeBtn = document.querySelector('.header-modal__close');\r\n\r\n  const btnMeter = document.querySelectorAll('.btn-meter');\r\n  const modalMeter = document.querySelector('.services-modal');\r\n  const closeBtnMeter = document.querySelector('.services-modal__close');\r\n\r\n   const closeModal = () => {\r\n    modalNumber.style.display = \"none\";\r\n    overlay.style.display = \"none\";\r\n    modalMeter.style.display = \"none\";\r\n  };\r\n\r\n     btnNumber.forEach((btn) => {\r\n    btn.addEventListener(\"click\", () => {\r\n      modalNumber.style.display = \"block\";\r\n      overlay.style.display = \"block\";\r\n\r\n    \r\n     \r\n    });\r\n  });\r\n\r\n  btnMeter.forEach((btn) => {\r\n    btn.addEventListener('click', () => {\r\n      modalMeter.style.display = 'block';\r\n      overlay.style.display = 'block';\r\n\r\n    \r\n     \r\n    });\r\n  });\r\n\r\n  closeBtn.addEventListener('click', closeModal);\r\n  closeBtnMeter.addEventListener('click', closeModal);\r\n   \r\n\r\n\r\n   console.log(btnMeter);\r\n//    console.log(btnNumber);\r\n//    console.log(modalNumber);\r\n};\r\n\r\nmodule.exports = modal;\r\n\n\n//# sourceURL=webpack://json-sever__lesson/./src/modules/modal.js?\n}");
 
 /***/ }
 
@@ -61,26 +60,6 @@ eval("{__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpa
 /******/ 		// Return the exports of the module
 /******/ 		return module.exports;
 /******/ 	}
-/******/ 	
-/************************************************************************/
-/******/ 	/* webpack/runtime/define property getters */
-/******/ 	// define getter/value functions for harmony exports
-/******/ 	__webpack_require__.d = (exports, definition) => {
-/******/ 		for(var key in definition) {
-/******/ 			if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
-/******/ 				Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
-/******/ 			}
-/******/ 		}
-/******/ 	};
-/******/ 	
-/******/ 	/* webpack/runtime/hasOwnProperty shorthand */
-/******/ 	__webpack_require__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop));
-/******/ 	
-/******/ 	/* webpack/runtime/make namespace object */
-/******/ 	// define __esModule on exports
-/******/ 	__webpack_require__.r = (exports) => {
-/******/ 		Object.defineProperties(exports, { [Symbol.toStringTag]: { value: 'Module' }, __esModule: { value: true } });
-/******/ 	};
 /******/ 	
 /************************************************************************/
 /******/ 	
