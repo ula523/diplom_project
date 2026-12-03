@@ -1,119 +1,197 @@
 const slider = () => {
-  const section = document.querySelector("#benefits");
-
-  const sliderBlock = section.querySelector(".benefits-inner");
-  const sliderLine = section.querySelector(".benefits-wrap");
-  const slides = section.querySelectorAll(".benefits__item");
-
-  const prevButton = section.querySelector(".benefits__arrow--left");
-  const nextButton = section.querySelector(".benefits__arrow--right");
-
-  let currentSlide = 0;
-  let visibleSlides = 3;
-  let slideWidth = 0;
-  let timer;
-
  
-  sliderBlock.style.overflow = "hidden";
-  sliderBlock.style.padding = "0";
-  sliderBlock.style.minWidth = "0";
+  const createSlider = ({
+    section,
+    viewport,
+    track,
+    slides,
+    desktopCount,
+    prevSelector,
+    nextSelector,
+  }) => {
+    
 
-   
-  sliderLine.style.display = "flex";
-  sliderLine.style.flexWrap = "nowrap";
-  sliderLine.style.justifyContent = "flex-start";
-  sliderLine.style.width = "100%";
-  sliderLine.style.maxWidth = "none";
-  sliderLine.style.gap = "0";
-  sliderLine.style.margin = "0";
-  sliderLine.style.padding = "0";
+    const prevButton = section.querySelector(prevSelector);
+    const nextButton = section.querySelector(nextSelector);
 
-  function moveSlider() {
-    sliderLine.style.transform =
-      `translateX(-${currentSlide * slideWidth}px)`;
-  }
+    let currentSlide = 0;
+    let visibleSlides = 1;
+    let slideWidth = 0;
+    let timer;
+    let isHovered = false;
 
-  function setSliderSize() {
-    if (window.innerWidth >= 576) {
-      visibleSlides = 3;
-    } else {
-      visibleSlides = 1;
-    }
-
-    slideWidth = sliderBlock.clientWidth / visibleSlides;
-
-    slides.forEach((slide) => {
-      slide.style.display = "block";
-      slide.style.flex = `0 0 ${slideWidth}px`;
-      slide.style.width = `${slideWidth}px`;
-      slide.style.minWidth = "0";
-      slide.style.maxWidth = "none";
-      slide.style.margin = "0";
-      slide.style.boxSizing = "border-box";
+    Object.assign(viewport.style, {
+      overflow: "hidden",
+      width: "100%",
+      minWidth: "0",
+      padding: "0",
+      boxSizing: "border-box",
     });
 
-    currentSlide = 0;
+    Object.assign(track.style, {
+      display: "flex",
+      flexWrap: "nowrap",
+      justifyContent: "flex-start",
+      width: "100%",
+      maxWidth: "none",
+      gap: "0",
+      margin: "0",
+      padding: "0",
+    });
 
-    sliderLine.style.transition = "none";
-    moveSlider();
+    const moveSlider = () => {
+      track.style.transform =
+        `translateX(-${currentSlide * slideWidth}px)`;
+    };
+
+    const getMaxSlide = () =>
+      Math.max(0, slides.length - visibleSlides);
+
+    const nextSlide = () => {
+      const maxSlide = getMaxSlide();
+
+      currentSlide = currentSlide >= maxSlide
+        ? 0
+        : Math.min(currentSlide + visibleSlides, maxSlide);
+
+      moveSlider();
+    };
+
+    const prevSlide = () => {
+      currentSlide = currentSlide === 0
+        ? getMaxSlide()
+        : Math.max(currentSlide - visibleSlides, 0);
+
+      moveSlider();
+    };
+
+    const stopAutoSlide = () => {
+      clearInterval(timer);
+    };
+
+    const startAutoSlide = () => {
+      stopAutoSlide();
+
+      if (isHovered || getMaxSlide() === 0) return;
+
+      timer = setInterval(nextSlide, 2000);
+    };
+
+    const setSliderSize = () => {
+      visibleSlides = window.innerWidth >= 576 ? desktopCount : 1;
+      slideWidth = viewport.clientWidth / visibleSlides;
+
+      slides.forEach((slide) => {
+        Object.assign(slide.style, {
+          display: "block",
+          flex: `0 0 ${slideWidth}px`,
+          width: `${slideWidth}px`,
+          minWidth: "0",
+          maxWidth: "none",
+          float: "none",
+          margin: "0",
+          boxSizing: "border-box",
+        });
+      });
+
+      currentSlide = 0;
+
+      track.style.transition = "none";
+      moveSlider();
 
     
-    void sliderLine.offsetWidth;
-    sliderLine.style.transition = "transform 0.4s ease";
-  }
+      void track.offsetWidth;
+      track.style.transition = "transform 0.4s ease";
 
-  function nextSlide() {
-    const maxSlide = Math.max(0, slides.length - visibleSlides);
-
-    if (currentSlide >= maxSlide) {
-      currentSlide = 0;
-    } else {
-      currentSlide = Math.min(
-        currentSlide + visibleSlides,
-        maxSlide
-      );
-    }
-
-    moveSlider();
-  }
-
-  function prevSlide() {
-    const maxSlide = Math.max(0, slides.length - visibleSlides);
-
-    if (currentSlide === 0) {
-      currentSlide = maxSlide;
-    } else {
-      currentSlide = Math.max(currentSlide - visibleSlides, 0);
-    }
-
-    moveSlider();
-  }
-
-  function startAutoSlide() {
-    clearInterval(timer);
-    timer = setInterval(nextSlide, 2000);
-  }
-
-  if (nextButton) {
-    nextButton.addEventListener("click", (event) => {
-      event.preventDefault();
-      nextSlide();
       startAutoSlide();
+    };
+
+    if (nextButton) {
+      nextButton.addEventListener("click", (event) => {
+        event.preventDefault();
+
+        nextSlide();
+        startAutoSlide();
+      });
+    }
+
+    if (prevButton) {
+      prevButton.addEventListener("click", (event) => {
+        event.preventDefault();
+
+        prevSlide();
+        startAutoSlide();
+      });
+    }
+
+    section.addEventListener("mouseenter", () => {
+      isHovered = true;
+      stopAutoSlide();
+    });
+
+    section.addEventListener("mouseleave", () => {
+      isHovered = false;
+      startAutoSlide();
+    });
+
+    window.addEventListener("resize", setSliderSize);
+
+    setSliderSize();
+  };
+
+  //Выгоды для клиентов - 3 карточки от 576px
+  const benefits = document.querySelector("#benefits");
+
+  if (benefits) {
+    createSlider({
+      section: benefits,
+      viewport: benefits.querySelector(".benefits-inner"),
+      track: benefits.querySelector(".benefits-wrap"),
+      slides: [...benefits.querySelectorAll(".benefits__item")],
+      desktopCount: 3,
+      prevSelector: ".benefits__arrow--left",
+      nextSelector: ".benefits__arrow--right",
     });
   }
 
-  if (prevButton) {
-    prevButton.addEventListener("click", (event) => {
-      event.preventDefault();
-      prevSlide();
-      startAutoSlide();
+  // Наши услуги - 2 карточки от 576px
+  const services = document.querySelector("#services");
+  const servicesRow = services?.querySelector(".row");
+
+  if (servicesRow) {
+    
+    const slides = [...servicesRow.children].filter((element) =>
+      element.querySelector(".service-block")
+    );
+
+    if (!slides.length) return;
+
+     
+    const viewport = document.createElement("div");
+    const track = document.createElement("div");
+
+    viewport.className = "services-slider";
+    track.className = "services-slider__track";
+
+    servicesRow.insertBefore(viewport, slides[0]);
+    viewport.append(track);
+
+    
+    slides.forEach((slide) => track.append(slide));
+
+   
+    servicesRow.style.display = "block";
+
+    createSlider({
+      section: services,
+      viewport,
+      track,
+      slides,
+      desktopCount: 2,
+      prevSelector: ".services__arrow--left",
+      nextSelector: ".services__arrow--right",
     });
   }
-
-  window.addEventListener("resize", setSliderSize);
-
-  setSliderSize();
-  startAutoSlide();
 };
 
 module.exports = slider;

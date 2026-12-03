@@ -1294,6 +1294,13 @@ p.services-image_mobile {
     margin: 7px 10px 0px;
     border-radius: 50px;
   }
+  .service-image {
+    display: none;
+  }
+  .service-text {
+    margin-left: 0;
+    border-radius: 10px;
+  }
 }
 @media (max-width: 767px) {
   #benefits .col-md-4:last-child .benefit-title {
@@ -1324,13 +1331,7 @@ p.services-image_mobile {
   }
 }
 @media (max-width: 580px) {
-  .service-image {
-    display: none;
-  }
-  .service-text {
-    margin-left: 0;
-    border-radius: 10px;
-  }
+  
   .offer-heading {
     width: 100%;
     max-width: 100%;
