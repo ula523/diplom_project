@@ -7,9 +7,7 @@ const scroll = () => {
   const updateButtonVisibility = () => {
     const sectionBottom = firstSection.getBoundingClientRect().bottom;
 
-    button.style.display = sectionBottom <= 0
-      ? originalDisplay
-      : "none";
+    button.style.display = sectionBottom <= 0 ? originalDisplay : "none";
   };
 
   const scrollToTop = () => {
@@ -31,11 +29,7 @@ const scroll = () => {
   window.addEventListener("resize", updateButtonVisibility);
   window.addEventListener("load", updateButtonVisibility);
 
- 
   updateButtonVisibility();
-
- 
- 
 };
 
 module.exports = scroll;

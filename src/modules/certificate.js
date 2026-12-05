@@ -1,6 +1,5 @@
 const certificate = () => {
-
- const links = document.querySelectorAll(".sertificate-document");
+  const links = document.querySelectorAll(".sertificate-document");
   const modal = document.createElement("dialog");
   const image = document.createElement("img");
   const style = document.createElement("style");
@@ -34,8 +33,6 @@ const certificate = () => {
   modal.addEventListener("click", () => {
     modal.close();
   });
-
-
 };
 
 module.exports = certificate;

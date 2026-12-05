@@ -1,5 +1,4 @@
 const slider = () => {
- 
   const createSlider = ({
     section,
     viewport,
@@ -9,8 +8,6 @@ const slider = () => {
     prevSelector,
     nextSelector,
   }) => {
-    
-
     const prevButton = section.querySelector(prevSelector);
     const nextButton = section.querySelector(nextSelector);
 
@@ -40,27 +37,27 @@ const slider = () => {
     });
 
     const moveSlider = () => {
-      track.style.transform =
-        `translateX(-${currentSlide * slideWidth}px)`;
+      track.style.transform = `translateX(-${currentSlide * slideWidth}px)`;
     };
 
-    const getMaxSlide = () =>
-      Math.max(0, slides.length - visibleSlides);
+    const getMaxSlide = () => Math.max(0, slides.length - visibleSlides);
 
     const nextSlide = () => {
       const maxSlide = getMaxSlide();
 
-      currentSlide = currentSlide >= maxSlide
-        ? 0
-        : Math.min(currentSlide + visibleSlides, maxSlide);
+      currentSlide =
+        currentSlide >= maxSlide
+          ? 0
+          : Math.min(currentSlide + visibleSlides, maxSlide);
 
       moveSlider();
     };
 
     const prevSlide = () => {
-      currentSlide = currentSlide === 0
-        ? getMaxSlide()
-        : Math.max(currentSlide - visibleSlides, 0);
+      currentSlide =
+        currentSlide === 0
+          ? getMaxSlide()
+          : Math.max(currentSlide - visibleSlides, 0);
 
       moveSlider();
     };
@@ -99,7 +96,6 @@ const slider = () => {
       track.style.transition = "none";
       moveSlider();
 
-    
       void track.offsetWidth;
       track.style.transition = "transform 0.4s ease";
 
@@ -159,14 +155,12 @@ const slider = () => {
   const servicesRow = services?.querySelector(".row");
 
   if (servicesRow) {
-    
     const slides = [...servicesRow.children].filter((element) =>
-      element.querySelector(".service-block")
+      element.querySelector(".service-block"),
     );
 
     if (!slides.length) return;
 
-     
     const viewport = document.createElement("div");
     const track = document.createElement("div");
 
@@ -176,10 +170,8 @@ const slider = () => {
     servicesRow.insertBefore(viewport, slides[0]);
     viewport.append(track);
 
-    
     slides.forEach((slide) => track.append(slide));
 
-   
     servicesRow.style.display = "block";
 
     createSlider({

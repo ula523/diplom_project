@@ -14,11 +14,7 @@ const timer = (deadline) => {
   const getTimerRemaining = () => {
     const dateNow = Date.now();
 
-    
-    const timeRemaining = Math.max(
-      0,
-      Math.floor((dateStop - dateNow) / 1000)
-    );
+    const timeRemaining = Math.max(0, Math.floor((dateStop - dateNow) / 1000));
 
     const days = Math.floor(timeRemaining / 60 / 60 / 24);
     const hours = Math.floor((timeRemaining / 60 / 60) % 24);
@@ -34,7 +30,6 @@ const timer = (deadline) => {
     };
   };
 
-   
   const setValue = (elements, value) => {
     elements.forEach((element) => {
       element.textContent = String(value).padStart(2, "0");
@@ -54,10 +49,8 @@ const timer = (deadline) => {
     }
   };
 
-  
   const interval = setInterval(updateClock, 1000);
 
-  
   updateClock();
 };
 

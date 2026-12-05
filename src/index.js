@@ -6,8 +6,6 @@ const certificate = require("./modules/certificate");
 const calc = require("./modules/calc");
 const sendForm = require("./modules/sendForm");
 
-
-
 timer("1 january 2027"); //вызывает таймер и указывает дедлайн
 modal();
 slider();

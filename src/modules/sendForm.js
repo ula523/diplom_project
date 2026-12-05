@@ -1,16 +1,15 @@
 const sendForm = ({ formId, someElem = [] }) => {
-
   const typeName = document.querySelectorAll('input[name="fio"]');
   const typePhone = document.querySelectorAll('input[name="phone"]');
 
-  typePhone.forEach(input => {
-    input.addEventListener("input", e => {
+  typePhone.forEach((input) => {
+    input.addEventListener("input", (e) => {
       e.target.value = e.target.value.replace(/[^0-9+()\s-]/g, "");
     });
   });
 
-  typeName.forEach(input => {
-    input.addEventListener("input", e => {
+  typeName.forEach((input) => {
+    input.addEventListener("input", (e) => {
       e.target.value = e.target.value.replace(/[^A-Za-zА-Яа-яЁё\s]/g, "");
     });
   });
@@ -21,10 +20,10 @@ const sendForm = ({ formId, someElem = [] }) => {
   const errorText = "Ошибка...";
   const successText = "Спасибо! Наш менеджер свяжется с вами.";
 
-  const validate = list => {
+  const validate = (list) => {
     let success = true;
 
-    list.forEach(input => {
+    list.forEach((input) => {
       const val = input.value.trim();
 
       if (!val) {
@@ -48,14 +47,14 @@ const sendForm = ({ formId, someElem = [] }) => {
     return success;
   };
 
-  const sendData = data => {
+  const sendData = (data) => {
     return fetch("https://jsonplaceholder.typicode.com/posts", {
       method: "POST",
       body: JSON.stringify(data),
       headers: {
         "Content-Type": "application/json",
       },
-    }).then(res => {
+    }).then((res) => {
       if (!res.ok) throw new Error("HTTP " + res.status);
       return res.json();
     });
@@ -73,7 +72,7 @@ const sendForm = ({ formId, someElem = [] }) => {
       formBody[key] = val;
     });
 
-    someElem.forEach(elem => {
+    someElem.forEach((elem) => {
       const element = document.getElementById(elem.id);
       if (!element) return;
 
@@ -84,17 +83,17 @@ const sendForm = ({ formId, someElem = [] }) => {
       }
     });
 
-    const calcTotalEl = document.getElementById("calc-total"); 
-    if (calcTotalEl) { 
-      formBody["calc-total"] = calcTotalEl.value.trim(); 
+    const calcTotalEl = document.getElementById("calc-total");
+    if (calcTotalEl) {
+      formBody["calc-total"] = calcTotalEl.value.trim();
     }
 
     if (validate(formElements)) {
       sendData(formBody)
-        .then(data => {
+        .then((data) => {
           statusBlock.textContent = successText;
 
-          formElements.forEach(input => {
+          formElements.forEach((input) => {
             if (input.value !== undefined) input.value = "";
           });
         })
@@ -111,7 +110,7 @@ const sendForm = ({ formId, someElem = [] }) => {
     if (!form) {
       throw new Error("Верни форму");
     }
-    form.addEventListener("submit", event => {
+    form.addEventListener("submit", (event) => {
       event.preventDefault();
       submitForm();
     });

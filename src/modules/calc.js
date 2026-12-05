@@ -5,32 +5,41 @@ const calc = () => {
   const calcTotal = document.getElementById("calc-total");
   const calcBlock = document.getElementById("calc");
 
-  if (!calcBlock || !calcType || !calcSquare || !calcTypeMaterial || !calcTotal) { return; }
+  if (
+    !calcBlock ||
+    !calcType ||
+    !calcSquare ||
+    !calcTypeMaterial ||
+    !calcTotal
+  ) {
+    return;
+  }
 
-  // в #calc-input только цифры 
-  
+  // в #calc-input только цифры
+
   const filterDigits = (value) => value.replace(/\D/g, "");
 
   const countCalc = () => {
-     
     calcSquare.value = filterDigits(calcSquare.value);
 
     const area = parseInt(calcSquare.value, 10);
     const type = parseFloat(calcType.value);
     const material = parseFloat(calcTypeMaterial.value);
 
-   
-    if (!Number.isFinite(area) || !Number.isFinite(type) || !Number.isFinite(material)) {
+    if (
+      !Number.isFinite(area) ||
+      !Number.isFinite(type) ||
+      !Number.isFinite(material)
+    ) {
       calcTotal.value = "";
       return;
     }
 
-    //   площадь * value типа балкона * value типа материала 
+    //   площадь * value типа балкона * value типа материала
     calcTotal.value = Math.round(area * type * material);
   };
 
   calcBlock.addEventListener("input", (e) => {
-    
     if (
       e.target === calcType ||
       e.target === calcSquare ||
