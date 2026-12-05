@@ -36,12 +36,8 @@
 
   closeBtn.addEventListener('click', closeModal);
   closeBtnMeter.addEventListener('click', closeModal);
-   
+    
 
-
-   console.log(btnMeter);
-//    console.log(btnNumber);
-//    console.log(modalNumber);
 };
 
 module.exports = modal;

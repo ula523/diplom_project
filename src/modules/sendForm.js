@@ -84,6 +84,11 @@ const sendForm = ({ formId, someElem = [] }) => {
       }
     });
 
+    const calcTotalEl = document.getElementById("calc-total"); 
+    if (calcTotalEl) { 
+      formBody["calc-total"] = calcTotalEl.value.trim(); 
+    }
+
     if (validate(formElements)) {
       sendData(formBody)
         .then(data => {

@@ -3,7 +3,7 @@ const slider = require("./modules/slider");
 const timer = require("./modules/timer");
 const scroll = require("./modules/scroll");
 const certificate = require("./modules/certificate");
- 
+const calc = require("./modules/calc");
 const sendForm = require("./modules/sendForm");
 
 
@@ -13,7 +13,7 @@ modal();
 slider();
 scroll();
 certificate();
- 
+calc();
 sendForm({
   formId: "form1",
   someElem: [
@@ -34,6 +34,33 @@ sendForm({
 });
 sendForm({
   formId: "form3",
+  someElem: [
+    {
+      type: "block",
+      id: "total",
+    },
+  ],
+});
+sendForm({
+  formId: "form4",
+  someElem: [
+    {
+      type: "block",
+      id: "total",
+    },
+  ],
+});
+sendForm({
+  formId: "form5",
+  someElem: [
+    {
+      type: "block",
+      id: "total",
+    },
+  ],
+});
+sendForm({
+  formId: "form6",
   someElem: [
     {
       type: "block",
